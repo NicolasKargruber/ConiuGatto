@@ -27,6 +27,7 @@ void main() {
     when(() => verb.isDoubleAuxiliary).thenReturn(false);
     when(() => tense.extendedLabel).thenReturn("Presente");
     when(() => tense.usesPastParticiple).thenReturn(false);
+    when(() => tense.isImperative).thenReturn(false);
     when(() => tense.conjugations).thenReturn({
       for (final p in Pronoun.values) p: null,
     });
