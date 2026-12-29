@@ -132,5 +132,7 @@
   "cancel": "Abbrechen",
   "confirm": "Bestätigen",
   "selectAll": "Alle auswählen",
-  "unselectOrSelectAll": "Alle ab-/auswählen"
+  "unselectOrSelectAll": "Alle ab-/auswählen",
+  "purchasePending": "Deine Zahlung wird noch bearbeitet.",
+  "purchaseFailed": "Der Kauf ist fehlgeschlagen. Bitte versuche es später erneut."
 }

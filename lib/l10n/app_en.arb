@@ -133,5 +133,7 @@
   "cancel": "Cancel",
   "confirm": "Confirm",
   "selectAll": "Select All",
-  "unselectOrSelectAll": "Un-/Select All"
+  "unselectOrSelectAll": "Un-/Select All",
+  "purchasePending": "Your payment is still being processed.",
+  "purchaseFailed": "The purchase failed. Please try again later."
 }

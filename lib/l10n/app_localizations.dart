@@ -616,6 +616,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Un-/Select All'**
   String get unselectOrSelectAll;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is still being processed.'**
+  String get purchasePending;
+
+  /// No description provided for @purchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase failed. Please try again later.'**
+  String get purchaseFailed;
 }
 
 class _AppLocalizationsDelegate
