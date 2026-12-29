@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/answer_result.dart';
 import '../../domain/utils/answer_result_extensions.dart';

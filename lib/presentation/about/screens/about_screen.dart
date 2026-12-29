@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../domain/service/billing_service.dart';
@@ -120,10 +120,10 @@ class _ChooseLanguageDropDown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonHideUnderline(
-      child: DropdownButton2(
+      child: DropdownButton2<String>(
         isExpanded: true,
         customButton: _buildMenuItem(context.localization.changeLanguage, null),
-        items: ["English", "Deutsch"].map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+        items: ["English", "Deutsch"].map((item) => DropdownItem(value: item, child: Text(item))).toList(),
         onChanged: (value) {
           MyApp.of(context)?.setLocale(Locale(value!.substring(0, 2).toLowerCase()));
         },
