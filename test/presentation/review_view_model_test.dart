@@ -1,10 +1,15 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:coniugatto/data/enums/italian_auxiliary.dart';
 import 'package:coniugatto/data/enums/italian_tense.dart';
 import 'package:coniugatto/data/enums/pronoun.dart';
+import 'package:coniugatto/data/models/verb_dto.dart';
 import 'package:coniugatto/domain/models/enums/auxiliary_filter.dart';
 import 'package:coniugatto/domain/models/enums/verb_ending_filter.dart';
 import 'package:coniugatto/domain/models/enums/verb_favourite_filter.dart';
 import 'package:coniugatto/domain/models/enums/verb_irregularity_filter.dart';
+import 'package:coniugatto/domain/models/question.dart';
 import 'package:coniugatto/domain/models/tenses/conjugation.dart';
 import 'package:coniugatto/domain/models/tenses/tense.dart';
 import 'package:coniugatto/domain/models/verb.dart';
@@ -20,6 +25,7 @@ class MockHistoryService extends Mock implements HistoryService {}
 class MockVerb extends Mock implements Verb {}
 class MockTense extends Mock implements Tense {}
 class MockConjugation extends Mock implements Conjugation {}
+class FakeQuestion extends Fake implements Question {}
 
 void main() {
   late MockSharedPreferenceService mockPreferences;
@@ -34,6 +40,7 @@ void main() {
     registerFallbackValue(ItalianTense.presentIndicative);
     registerFallbackValue(Pronoun.firstSingular);
     registerFallbackValue(MockTense());
+    registerFallbackValue(FakeQuestion());
   });
 
   setUp(() {
@@ -134,5 +141,59 @@ void main() {
 
     expect(viewModel.hasQuizzableQuestions, isFalse);
   });
-}
 
+  group('with bundled verbs', () {
+    late List<Verb> verbs;
+
+    setUpAll(() {
+      final data = json.decode(File('assets/data/verbs.json').readAsStringSync()) as List<dynamic>;
+      verbs = data.map((json) => Verb.fromDTO(VerbDTO.fromJson(json))).toList();
+    });
+
+    test('should return no quizzable questions when only imperative and "io" are selected', () {
+      when(() => mockPreferences.loadTenses())
+          .thenReturn([ItalianTense.positiveImperative, ItalianTense.negativeImperative]);
+      when(() => mockPreferences.loadPronouns()).thenReturn([Pronoun.firstSingular]);
+
+      viewModel.updateVerbs(verbs);
+
+      expect(viewModel.hasQuizzableQuestions, isFalse);
+      expect(viewModel.hasCurrentQuestion, isFalse);
+    });
+
+    test('should return no quizzable questions when verb has no imperative', () {
+      when(() => mockPreferences.loadTenses()).thenReturn([ItalianTense.positiveImperative]);
+
+      viewModel.updateVerbs(verbs.where((verb) => verb.id == 'potere').toList());
+
+      expect(viewModel.hasQuizzableQuestions, isFalse);
+    });
+
+    test('should recover when filters are changed to a valid combination', () {
+      when(() => mockPreferences.loadTenses()).thenReturn([ItalianTense.positiveImperative]);
+      when(() => mockPreferences.loadPronouns()).thenReturn([Pronoun.firstSingular]);
+      viewModel.updateVerbs(verbs);
+      expect(viewModel.hasQuizzableQuestions, isFalse);
+
+      when(() => mockPreferences.loadPronouns()).thenReturn([Pronoun.secondSingular]);
+      viewModel.updateQuiz();
+
+      expect(viewModel.hasQuizzableQuestions, isTrue);
+      expect(viewModel.currentSolution, isNotNull);
+    });
+
+    test('should always find a question when only few combinations are valid', () {
+      when(() => mockHistory.addQuestion(any())).thenAnswer((_) async {});
+      when(() => mockPreferences.loadTenses())
+          .thenReturn([ItalianTense.positiveImperative, ItalianTense.presentIndicative]);
+      when(() => mockPreferences.loadPronouns()).thenReturn([Pronoun.firstSingular]);
+
+      viewModel.updateVerbs(verbs);
+
+      for (var i = 0; i < 50; i++) {
+        expect(viewModel.currentSolution, isNotNull);
+        viewModel.createNewQuestion();
+      }
+    });
+  });
+}

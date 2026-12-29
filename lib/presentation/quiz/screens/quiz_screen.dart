@@ -191,7 +191,7 @@ class _QuizScreenState extends State<QuizScreen> {
 }
 
 class _QuizHistoryCount extends StatelessWidget {
-  const _QuizHistoryCount({super.key});
+  const _QuizHistoryCount();
 
   @override
   Widget build(BuildContext context) {

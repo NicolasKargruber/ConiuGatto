@@ -50,7 +50,7 @@ class ShakeWidgetState extends State<ShakeWidget>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _controller,
-      builder: (_, __) => Transform.translate(
+      builder: (_, _) => Transform.translate(
         offset: Offset(offset, 0),
         child: widget.child,
       ),

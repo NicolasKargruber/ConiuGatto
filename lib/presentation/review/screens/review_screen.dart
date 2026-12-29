@@ -158,7 +158,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 }
 
 class _QuizHistoryCount extends StatelessWidget {
-  const _QuizHistoryCount({super.key});
+  const _QuizHistoryCount();
 
   @override
   Widget build(BuildContext context) {

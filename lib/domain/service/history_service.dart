@@ -2,10 +2,8 @@
 import 'package:flutter/foundation.dart';
 
 import '../../data/repository/quizzed_question_repository.dart';
-import '../../data/repository/verb_repository.dart';
 import '../models/question.dart';
 import '../models/quizzed_question.dart';
-import '../models/verb.dart';
 import 'service.dart';
 
 class HistoryService extends Service {

@@ -1,12 +1,10 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/foundation.dart';
 
 import '../../data/utils/pronoun_extensions.dart';
 import '../../utilities/extensions/string_extensions.dart';
 import 'answer_result.dart';
 import '../../data/enums/italian_auxiliary.dart';
 import '../../data/enums/pronoun.dart';
-import 'enums/mood.dart';
 import 'tenses/tense.dart';
 import 'verb.dart';
 

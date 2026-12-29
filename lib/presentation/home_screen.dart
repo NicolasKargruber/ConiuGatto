@@ -1,15 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:in_app_review/in_app_review.dart';
 import 'package:provider/provider.dart';
 
 import '../domain/service/history_service.dart';
 import '../domain/service/in_app_review_service.dart';
-import '../domain/service/package_info_service.dart';
 import '../domain/service/shared_preference_service.dart';
 import '../domain/service/verb_service.dart';
-import '../l10n/app_localizations.dart';
 import '../utilities/extensions/build_context_extensions.dart';
-import 'about/screens/about_screen.dart';
 import 'review/screens/review_screen.dart';
 import 'review/view_models/review_view_model.dart';
 import 'tenses/screens/tenses_screen.dart';

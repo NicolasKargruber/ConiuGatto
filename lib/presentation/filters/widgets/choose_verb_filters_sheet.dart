@@ -1,15 +1,10 @@
-import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../data/enums/irregularity.dart';
-import '../../../data/enums/regularity.dart';
 import '../../../domain/models/enums/auxiliary_filter.dart';
-import '../../../domain/models/enums/reflexive_verb.dart';
 import '../../../domain/models/enums/verb_ending_filter.dart';
 import '../../../domain/models/enums/verb_favourite_filter.dart';
 import '../../../domain/models/enums/verb_irregularity_filter.dart';
-import '../../../domain/models/verb.dart';
 import '../../../utilities/app_values.dart';
 import '../../../utilities/extensions/build_context_extensions.dart';
 import '../view_models/filters_view_model.dart';
@@ -73,7 +68,7 @@ class ChooseVerbFiltersSheet extends StatelessWidget {
 }
 
 class _AuxiliaryChoiceChips extends StatelessWidget {
-  const _AuxiliaryChoiceChips({super.key});
+  const _AuxiliaryChoiceChips();
 
   static final _logTag = (_AuxiliaryChoiceChips).toString();
 
@@ -91,7 +86,7 @@ class _AuxiliaryChoiceChips extends StatelessWidget {
 }
 
 class _VerbEndingChoiceChips extends StatelessWidget {
-  const _VerbEndingChoiceChips({super.key});
+  const _VerbEndingChoiceChips();
 
   static final _logTag = (_VerbEndingChoiceChips).toString();
 
@@ -109,7 +104,7 @@ class _VerbEndingChoiceChips extends StatelessWidget {
 }
 
 class _VerbFavouriteChoiceChips extends StatelessWidget {
-  const _VerbFavouriteChoiceChips({super.key});
+  const _VerbFavouriteChoiceChips();
 
   static final _logTag = (_VerbFavouriteChoiceChips).toString();
 
@@ -127,7 +122,7 @@ class _VerbFavouriteChoiceChips extends StatelessWidget {
 }
 
 class _VerbIrregularityChoiceChips extends StatelessWidget {
-  const _VerbIrregularityChoiceChips({super.key});
+  const _VerbIrregularityChoiceChips();
 
   static final _logTag = (_VerbIrregularityChoiceChips).toString();
 

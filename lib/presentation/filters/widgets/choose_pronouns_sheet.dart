@@ -41,7 +41,7 @@ class ChoosePronounsSheet extends StatelessWidget {
 }
 
 class _PronounFilterChips extends StatelessWidget {
-  const _PronounFilterChips({super.key});
+  const _PronounFilterChips();
 
   static final _logTag = (_PronounFilterChips).toString();
 

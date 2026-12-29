@@ -81,7 +81,7 @@ class QuizLengthSheet extends StatelessWidget {
 }
 
 class _CounterButton extends StatelessWidget {
-  const _CounterButton({super.key});
+  const _CounterButton();
 
   @override
   Widget build(BuildContext context) {
