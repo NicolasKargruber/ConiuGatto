@@ -290,4 +290,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get unselectOrSelectAll => 'Alle ab-/auswählen';
+
+  @override
+  String get purchasePending => 'Deine Zahlung wird noch bearbeitet.';
+
+  @override
+  String get purchaseFailed =>
+      'Der Kauf ist fehlgeschlagen. Bitte versuche es später erneut.';
 }

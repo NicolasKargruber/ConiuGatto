@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../data/models/tense_dto.dart';
 import '../../data/models/verb_dto.dart';

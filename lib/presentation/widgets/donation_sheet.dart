@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' show StoreProduct;
 import 'package:shimmer/shimmer.dart';
 
+import '../../domain/models/enums/purchase_outcome.dart';
 import '../../domain/service/billing_service.dart';
 import '../../utilities/app_values.dart';
+import '../../utilities/error_snack_bar.dart';
 import '../../utilities/extensions/build_context_extensions.dart';
 
 class DonationSheet extends StatelessWidget {
@@ -18,6 +21,26 @@ class DonationSheet extends StatelessWidget {
         return ChangeNotifierProvider.value(value: context.read<BillingService>(), child: DonationSheet._());
       },
     );
+  }
+
+  Future<void> _purchase(BuildContext context, StoreProduct product) async {
+    final outcome = await context.read<BillingService>().purchaseProduct(product);
+    if (!context.mounted) return;
+
+    // Snack bars are shown behind the sheet, so close it whenever there is a message
+    switch (outcome) {
+      case PurchaseOutcome.success:
+      case PurchaseOutcome.cancelled:
+        break;
+      case PurchaseOutcome.pending:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.localization.purchasePending), behavior: SnackBarBehavior.floating),
+        );
+        Navigator.of(context).pop();
+      case PurchaseOutcome.failed:
+        ErrorSnackbar.show(context, context.localization.purchaseFailed);
+        Navigator.of(context).pop();
+    }
   }
 
   @override
@@ -41,7 +64,7 @@ class DonationSheet extends StatelessWidget {
                     trailing: Text(product.priceString,
                         style: TextStyle(color: context.colorScheme.onSurface, fontSize: AppValues.fs16),
                     ),
-                    onTap: () => viewModel.purchaseProduct(product),
+                    onTap: () => _purchase(context, product),
                   ),
                 ).toList(),
       ): _ProductsShimmer(),

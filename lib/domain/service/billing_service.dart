@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../models/enums/purchase_outcome.dart';
 import '../utils/store_config.dart';
 import 'service.dart';
 
@@ -62,9 +64,16 @@ class BillingService extends Service {
     debugPrint("$_logTag | getProducts() | productList: $_productList");
   }
 
-  Future<void> purchaseProduct(StoreProduct product) async {
+  Future<PurchaseOutcome> purchaseProduct(StoreProduct product) async {
     debugPrint("$_logTag | purchaseProduct()");
     debugPrint("$_logTag | product: ${product.title}");
-    Purchases.purchaseStoreProduct(product);
+    try {
+      await Purchases.purchase(PurchaseParams.storeProduct(product));
+      return PurchaseOutcome.success;
+    } on PlatformException catch (e) {
+      final outcome = PurchaseOutcome.fromException(e);
+      debugPrint("$_logTag | purchaseProduct() | $outcome: $e");
+      return outcome;
+    }
   }
 }
