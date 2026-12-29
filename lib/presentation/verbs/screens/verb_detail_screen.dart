@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../../../domain/models/enums/mood.dart';
 import '../../../utilities/app_values.dart';
 import '../../../utilities/widget_factory.dart';
-import '../../../utilities/extensions/build_context_extensions.dart';
 import '../view_models/verb_detail_view_model.dart';
 import '../widgets/conjugation_table.dart';
 

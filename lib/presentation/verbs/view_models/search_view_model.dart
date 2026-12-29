@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/foundation.dart';
 
 import '../../../domain/models/verb.dart';
 import '../../../domain/service/shared_preference_service.dart';
@@ -64,8 +63,11 @@ class SearchViewModel extends ViewModel{
       final filteredVerbsInEnglish = _verbs.where((verb) => verb.infinitive.english.contains(search)).toList();
       final filteredVerbsInGerman = _verbs.where((verb) => verb.infinitive.german.contains(search)).toList();
       filteredVerbs = {...filteredVerbsInItalian};
-      if(_context.localization.localeName == 'de') filteredVerbs.addAll(filteredVerbsInGerman);
-      else filteredVerbs.addAll(filteredVerbsInEnglish);
+      if(_context.localization.localeName == 'de') {
+        filteredVerbs.addAll(filteredVerbsInGerman);
+      } else {
+        filteredVerbs.addAll(filteredVerbsInEnglish);
+      }
     }
 
     _filteredVerbs = filteredVerbs.toList();

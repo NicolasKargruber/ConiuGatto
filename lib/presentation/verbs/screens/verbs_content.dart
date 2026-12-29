@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../domain/service/shared_preference_service.dart';
 import '../../../domain/utils/url_helper.dart';
@@ -68,7 +67,7 @@ class VerbsContent extends StatelessWidget {
 }
 
 class _SearchBar extends StatelessWidget {
-  const _SearchBar({super.key, required this.searchTextController});
+  const _SearchBar({required this.searchTextController});
 
   final TextEditingController searchTextController;
 
@@ -111,7 +110,7 @@ class _SearchBar extends StatelessWidget {
 }
 
 class _RequestVerb extends StatelessWidget {
-  const _RequestVerb({super.key});
+  const _RequestVerb();
 
   @override
   Widget build(BuildContext context) {

@@ -117,7 +117,6 @@ class ReviewContent extends StatelessWidget {
 
 class _NoQuestionsAvailable extends StatelessWidget {
   const _NoQuestionsAvailable({
-    super.key,
     required this.onFiltersButtonPressed,
   });
 

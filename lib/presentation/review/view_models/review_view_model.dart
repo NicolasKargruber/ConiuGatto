@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/foundation.dart';
 
 import '../../../data/enums/pronoun.dart';
 import '../../../domain/models/answer_result.dart';

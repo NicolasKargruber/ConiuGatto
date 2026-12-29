@@ -10,7 +10,7 @@ import '../../utilities/error_snack_bar.dart';
 import '../../utilities/extensions/build_context_extensions.dart';
 
 class DonationSheet extends StatelessWidget {
-  const DonationSheet._({super.key});
+  const DonationSheet._();
 
   // TODO Use Navigator
   static show(BuildContext context) async {
@@ -73,7 +73,7 @@ class DonationSheet extends StatelessWidget {
 }
 
 class _ProductsShimmer extends StatelessWidget {
-  const _ProductsShimmer({super.key});
+  const _ProductsShimmer();
 
   @override
   Widget build(BuildContext context) {
