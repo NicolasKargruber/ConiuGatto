@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../models/enums/purchase_outcome.dart';
@@ -43,7 +43,7 @@ class BillingService extends Service {
   }
 
   Future<void> _configureSDK() async {
-    await Purchases.setLogLevel(LogLevel.debug);
+    await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.error);
     PurchasesConfiguration configuration = PurchasesConfiguration(StoreConfig.instance.apiKey);
     configuration.entitlementVerificationMode = EntitlementVerificationMode.informational;
     configuration.pendingTransactionsForPrepaidPlansEnabled = true;
